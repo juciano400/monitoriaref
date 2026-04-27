@@ -254,14 +254,14 @@ async function sb(path,method,body){
   if(!r.ok){const e=await r.text();throw new Error(e);}
   const t=await r.text();return t?JSON.parse(t):null;
 }
-const getAgendas=()=>sb('agendas?order=criado_em.asc');
-const insertAgenda=ag=>sb('agendas','POST',ag);
+const getAgendas=()=>sb('agendas?app=eq.monitoria&order=criado_em.asc');
+const insertAgenda=ag=>sb('agendas','POST',{...ag,app:'monitoria'});
 const updateAgenda=(id,data)=>sb('agendas?id=eq.'+id,'PATCH',data);
 const deleteAgenda=id=>sb('agendas?id=eq.'+id,'DELETE');
-const getBookings=aid=>sb('bookings?agenda_id=eq.'+aid+'&status=eq.aprovado');
-const getAllBookings=()=>sb('bookings?order=date_str.asc,horario.asc,criado_em.asc');
-const getBookingsByWA=wa=>sb('bookings?whatsapp=ilike.*'+encodeURIComponent(wa.replace(/\D/g,''))+'*&order=date_str.asc');
-const getBookingsByEmail=em=>sb('bookings?email=ilike.*'+encodeURIComponent(em.trim())+'*&order=date_str.asc');
+const getBookings=aid=>sb('bookings?agenda_id=eq.'+aid+'&status=eq.aprovado&app=eq.monitoria');
+const getAllBookings=()=>sb('bookings?app=eq.monitoria&order=date_str.asc,horario.asc,criado_em.asc');
+const getBookingsByWA=wa=>sb('bookings?whatsapp=ilike.*'+encodeURIComponent(wa.replace(/\D/g,''))+'*&app=eq.monitoria&order=date_str.asc');
+const getBookingsByEmail=em=>sb('bookings?email=ilike.*'+encodeURIComponent(em.trim())+'*&app=eq.monitoria&order=date_str.asc');
 const insertBooking=bk=>sb('bookings','POST',bk);
 const updateBooking=(id,data)=>sb('bookings?id=eq.'+id,'PATCH',data);
 const deleteBooking=id=>sb('bookings?id=eq.'+id,'DELETE');
@@ -491,7 +491,7 @@ function getSlotInfo(ag,key,bookings){
 async function renderBookPage(aid){
   app.innerHTML='<div class="loading" style="padding:80px;text-align:center;">Carregando...</div>';
   try{
-    const[agendas,bookings]=await Promise.all([getAgendas(),sb('bookings?agenda_id=eq.'+aid)]);
+    const[agendas,bookings]=await Promise.all([getAgendas(),sb('bookings?agenda_id=eq.'+aid+'&app=eq.monitoria')]);
     const ag=agendas.find(a=>a.id===aid);
     S.bp={...S.bp,agenda:ag,bookings:bookings||[],agendaId:aid,step:'choose',slotKey:null,done:false,tab:S.bp.tab||'agendar',aluno:{nome:'',turma:'',whatsapp:'',email:''}};
     app.innerHTML=renderBook();bindBook();
@@ -683,13 +683,13 @@ function bindBook(){
   document.getElementById('b-conf')?.addEventListener('click',async()=>{
     const nome=document.getElementById('b-nome')?.value.trim(),whatsapp=document.getElementById('b-wa')?.value.trim();
     if(!nome||!whatsapp){bp.err='Preencha todos os campos.';app.innerHTML=renderBook();bindBook();return;}
-    const fresh=await sb('bookings?agenda_id=eq.'+bp.agenda.id);
+    const fresh=await sb('bookings?agenda_id=eq.'+bp.agenda.id+'&app=eq.monitoria');
     const info=getSlotInfo(bp.agenda,bp.slotKey,fresh);
     if(!info||info.full){bp.err='Slot não disponível. Escolha outro.';bp.bookings=fresh;bp.step='choose';bp.slotKey=null;app.innerHTML=renderBook();bindBook();return;}
     const btn=document.getElementById('b-conf');btn.disabled=true;btn.textContent='Enviando...';
     const tipoBloco=info.isB1===true?'b1':info.isB1===false?'b2':null;
     try{
-      const bk={id:uid(),agenda_id:bp.agenda.id,key:bp.slotKey,date_str:info.day.dateStr,data_fmt:fmtFull(info.day.date),horario:info.horario,nome,whatsapp,tipo_bloco:tipoBloco,status:'aprovado'};
+      const bk={id:uid(),agenda_id:bp.agenda.id,key:bp.slotKey,date_str:info.day.dateStr,data_fmt:fmtFull(info.day.date),horario:info.horario,nome,whatsapp,tipo_bloco:tipoBloco,status:'aprovado',app:'monitoria'};
       await insertBooking(bk);bp.lastBooking=bk;bp.done=true;app.innerHTML=renderBook();
     }catch(e){bp.err='Erro ao enviar. Tente novamente.';btn.disabled=false;btn.textContent='Enviar solicitação';app.innerHTML=renderBook();bindBook();}});
 }
