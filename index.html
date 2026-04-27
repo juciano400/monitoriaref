@@ -297,7 +297,8 @@ function genDays(ag){
   return days.sort((a,b)=>a.date-b.date);
 }
 
-let S={view:'login',loginErr:'',nav:'agendas',modal:null,editingId:null,
+const _savedUser=localStorage.getItem('monitoria_admin');
+let S={view:_savedUser?'admin':'login',loginErr:'',nav:'agendas',modal:null,editingId:null,
   form:{titulo:'',semanas:4,dias:[],inicio:'13:00',meio:'15:00',fim:'17:00',vagas_b1:3,vagas_b2:3,data_inicio:''},
   agendas:[],allBookings:[],copied:null,notice:false,loading:false,filterAgendaId:'all',filterStatus:'todos',
   bp:{agendaId:null,slotKey:null,step:'choose',tab:'agendar',
@@ -326,7 +327,7 @@ function renderLogin(){
 
 function renderAdmin(){
   return'<div class="topbar"><div>'+logo()+'</div>'+
-    '<div class="topbar-right"><span class="topbar-user">Prof. Juciano</span><button class="btn-out" id="btn-out">Sair</button></div></div>'+
+    '<div class="topbar-right"><span class="topbar-user">'+( localStorage.getItem('monitoria_admin')||'')+'</span><button class="btn-out" id="btn-out">Sair</button></div></div>'+
     '<div class="main"><div class="sidebar">'+
     '<div class="nav-item '+(S.nav==='agendas'?'active':'')+'" data-nav="agendas">📅 &nbsp;Agendas</div>'+
     '<div class="nav-item '+(S.nav==='agendamentos'?'active':'')+'" data-nav="agendamentos">📋 &nbsp;Agendamentos</div>'+
@@ -593,7 +594,7 @@ function renderBook(){
 
 function bindLogin(){
   document.getElementById('li-btn')?.addEventListener('click',()=>{
-    const inputE=document.getElementById('li-e').value,inputP=document.getElementById('li-p').value;if(ADMINS.some(a=>a.email===inputE&&a.pass===inputP)){S.view='admin';S.loginErr='';loadAdmin();}
+    const inputE=document.getElementById('li-e').value,inputP=document.getElementById('li-p').value;const adminMatch=ADMINS.find(a=>a.email===inputE&&a.pass===inputP);if(adminMatch){localStorage.setItem('monitoria_admin',adminMatch.email);S.view='admin';S.loginErr='';loadAdmin();}
     else{S.loginErr='E-mail ou senha incorretos.';render();}});
   document.getElementById('li-p')?.addEventListener('keydown',ev=>{if(ev.key==='Enter')document.getElementById('li-btn')?.click();});
 }
@@ -605,7 +606,7 @@ async function loadAdmin(){
 }
 
 function bindAdmin(){
-  document.getElementById('btn-out')?.addEventListener('click',()=>{S.view='login';render();});
+  document.getElementById('btn-out')?.addEventListener('click',()=>{localStorage.removeItem('monitoria_admin');S.view='login';render();});
   document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',async()=>{
     S.nav=el.dataset.nav;S.notice=false;S.loading=true;render();
     const[ag,bk]=await Promise.all([getAgendas(),getAllBookings()]);S.agendas=ag||[];S.allBookings=bk||[];S.loading=false;render();}));
@@ -694,7 +695,7 @@ function bindBook(){
     }catch(e){bp.err='Erro ao enviar. Tente novamente.';btn.disabled=false;btn.textContent='Enviar solicitação';app.innerHTML=renderBook();bindBook();}});
 }
 
-render();
+if(S.view==='admin'){loadAdmin();}else{render();}
 </script>
 </body>
 </html>
