@@ -361,7 +361,7 @@ function renderAgendas(){
     h+='<div class="agenda-card"><div class="ac-header"><div>'+
       '<div class="ac-title">'+ag.titulo+'</div>'+
       '<div class="ac-meta">'+ag.dias.map(d=>WD[d]).join(', ')+' · '+ag.semanas+'sem · '+ocup+'/'+totalVagas+' aprovados'+(pend?' · <strong style="color:#B45309;">'+pend+' pendente'+(pend!==1?'s':'')+'</strong>':'')+'</div>'+
-      (blocos?'<div class="ac-blocos"><span class="bloco-tag-b1">📋 Assessoria '+ag.inicio+'–'+ag.meio+' ('+vb1+'vg)</span><span class="bloco-tag-b2">✏️ Correção '+ag.meio+'–'+ag.fim+' ('+vb2+'vg)</span></div>':
+      (blocos?'<div class="ac-blocos"><span class="bloco-tag-b1">🌅 Manhã '+ag.inicio+'–'+ag.meio+' ('+vb1+'vg)</span><span class="bloco-tag-b2">🌇 Tarde '+ag.meio+'–'+ag.fim+' ('+vb2+'vg)</span></div>':
       '<div class="ac-blocos"><span class="bloco-tag-b1">'+ag.inicio+'–'+ag.fim+'</span></div>')+
       '</div><div class="ac-actions"><span class="badge '+bc+'">'+bt+'</span>'+
       '<button class="btn-sm btn-sm-blue" data-edit="'+ag.id+'">Editar</button>'+
@@ -406,11 +406,11 @@ function renderAgendamentos(){
       '<div class="day-section-header"><span class="day-section-date">📅 '+fmtDateStr(ds)+'</span><span class="day-section-count">'+dayBks.length+' aluno'+(dayBks.length!==1?'s':'')+'</span></div>'+
       '<div class="day-section-body">';
     if(b1bks.length){
-      h+='<div class="bloco-subheader-b1">📋 Assessoria e Projeto de Texto &nbsp;<span style="opacity:.7;">('+b1bks.length+')</span></div>';
+      h+='<div class="bloco-subheader-b1">🌅 Manhã &nbsp;<span style="opacity:.7;">('+b1bks.length+')</span></div>';
       b1bks.forEach(b=>{h+=alunoRow(b);});
     }
     if(b2bks.length){
-      h+='<div class="bloco-subheader-b2">✏️ Correção Comentada &nbsp;<span style="opacity:.7;">('+b2bks.length+')</span></div>';
+      h+='<div class="bloco-subheader-b2">🌇 Tarde &nbsp;<span style="opacity:.7;">('+b2bks.length+')</span></div>';
       b2bks.forEach(b=>{h+=alunoRow(b);});
     }
     legBks.forEach(b=>{h+=alunoRow(b);});
@@ -445,11 +445,11 @@ function renderModal(){
     '<div class="fg-m"><label>Dias da semana</label><div class="days-wrap">'+
     WD.map((d,i)=>'<div class="day-chip '+(f.dias.includes(i)?'sel':'')+'" data-dia="'+i+'">'+d+'</div>').join('')+'</div></div>'+
     '<hr class="section-divider"/>'+
-    '<div class="bloco-config bloco-config-b1"><div class="bloco-config-title bloco-config-title-b1">📋 Assessoria e Projeto de Texto</div>'+
+    '<div class="bloco-config bloco-config-b1"><div class="bloco-config-title bloco-config-title-b1">🌅 Manhã</div>'+
     '<div class="fg-3"><div class="fg-m"><label>Início</label><input type="time" id="m-ini" value="'+f.inicio+'"/></div>'+
     '<div class="fg-m"><label>Fim</label><input type="time" id="m-meio" value="'+f.meio+'"/></div>'+
     '<div class="fg-m"><label>Vagas</label><input type="number" id="m-vb1" value="'+f.vagas_b1+'" min="1" max="50"/></div></div></div>'+
-    '<div class="bloco-config bloco-config-b2" style="margin-top:10px;"><div class="bloco-config-title bloco-config-title-b2">✏️ Correção Comentada</div>'+
+    '<div class="bloco-config bloco-config-b2" style="margin-top:10px;"><div class="bloco-config-title bloco-config-title-b2">🌇 Tarde</div>'+
     '<div class="fg-3"><div class="fg-m"><label>Início</label><input type="time" id="m-meio2" value="'+f.meio+'"/></div>'+
     '<div class="fg-m"><label>Fim</label><input type="time" id="m-fim" value="'+f.fim+'"/></div>'+
     '<div class="fg-m"><label>Vagas</label><input type="number" id="m-vb2" value="'+f.vagas_b2+'" min="1" max="50"/></div></div></div>'+
@@ -505,10 +505,10 @@ function renderBook(){
   const hdr='<div class="book-top">'+logo()+'<div class="book-top-info"><h1>'+ag.titulo+'</h1><p>Escolha o tipo de atendimento</p></div></div>';
   const aviso='<div class="book-notice"><div class="book-notice-icon">📝</div><div class="book-notice-text"><strong>Atenção</strong>O aluno poderá trazer redações da semana para a correção.</div></div>';
   const descBlocos='<div class="blocos-desc">'+
-    '<div class="bloco-desc-b1"><div class="bloco-desc-title bloco-desc-title-b1">📋 Assessoria e Projeto de Texto</div>'+
-    '<div class="bloco-desc-text bloco-desc-text-b1">Para alunos com maiores dificuldades na escrita, que precisam construir ou reorganizar o projeto textual junto ao professor.</div></div>'+
-    '<div class="bloco-desc-b2"><div class="bloco-desc-title bloco-desc-title-b2">✏️ Correção Comentada</div>'+
-    '<div class="bloco-desc-text bloco-desc-text-b2">Para alunos que já têm um projeto definido e buscam aprofundar a revisão, com análise detalhada do professor sobre a redação.</div></div>'+
+    '<div class="bloco-desc-b1"><div class="bloco-desc-title bloco-desc-title-b1">🌅 Manhã</div>'+
+    '<div class="bloco-desc-text bloco-desc-text-b1">Atendimento no período da manhã.</div></div>'+
+    '<div class="bloco-desc-b2"><div class="bloco-desc-title bloco-desc-title-b2">🌇 Tarde</div>'+
+    '<div class="bloco-desc-text bloco-desc-text-b2">Atendimento no período da tarde.</div></div>'+
     '</div>';
   const tabs='<div class="tabs"><button class="tab '+(bp.tab==='agendar'?'active':'')+'" id="tab-agendar">📅 Agendar</button><button class="tab '+(bp.tab==='consultar'?'active':'')+'" id="tab-consultar">🔍 Consultar</button></div>';
 
@@ -517,7 +517,7 @@ function renderBook(){
     return hdr+'<div class="book-body"><div class="confirm-card"><div class="confirm-ico">✅</div><div class="confirm-t">Agendado com sucesso!</div>'+
       '<div class="confirm-highlight">'+bk.nome+'</div>'+
       '<div class="confirm-d">'+bk.data_fmt+'<br>'+bk.horario+'</div>'+
-      (isB1?'<div class="confirm-tipo-b1">📋 Assessoria e Projeto de Texto</div>':isB2?'<div class="confirm-tipo-b2">✏️ Correção Comentada</div>':'')+
+      (isB1?'<div class="confirm-tipo-b1">🌅 Manhã</div>':isB2?'<div class="confirm-tipo-b2">🌇 Tarde</div>':'')+
       '</div></div>';
   }
 
@@ -530,7 +530,7 @@ function renderBook(){
         const isB1=b.tipo_bloco==='b1',isB2=b.tipo_bloco==='b2';
         return'<div class="consulta-item"><div class="consulta-item-title">'+b.nome+' &nbsp;'+statusBadge(b.status||'pendente')+'</div>'+
           '<div class="consulta-item-meta">📅 '+b.data_fmt+'<br>🕐 '+b.horario+''+
-          (isB1?'<br><span style="color:var(--b1);font-weight:600;">📋 Assessoria e Projeto de Texto</span>':isB2?'<br><span style="color:var(--b2);font-weight:600;">✏️ Correção Comentada</span>':'')+
+          (isB1?'<br><span style="color:var(--b1);font-weight:600;">🌅 Manhã</span>':isB2?'<br><span style="color:var(--b2);font-weight:600;">🌇 Tarde</span>':'')+
           '</div></div>';
       }).join('');
     return hdr+'<div class="book-body">'+aviso+tabs+'<div class="consulta-wrap"><h2>Consultar agendamento</h2><p>Digite seu WhatsApp ou e-mail usado no agendamento.</p>'+
@@ -543,7 +543,7 @@ function renderBook(){
     const info=getSlotInfo(ag,bp.slotKey,bp.bookings);
     const isB1slot=info&&info.isB1===true,isB2slot=info&&info.isB1===false;
     const infoClass=isB1slot?'slot-chosen-info-b1':isB2slot?'slot-chosen-info-b2':'slot-chosen-info-legacy';
-    const tipoLabel=isB1slot?'📋 Assessoria e Projeto de Texto':isB2slot?'✏️ Correção Comentada':'';
+    const tipoLabel=isB1slot?'🌅 Manhã':isB2slot?'🌇 Tarde':'';
     return hdr+'<div class="book-body">'+aviso+tabs+'<div class="book-section">Seus dados</div><div class="form-card">'+
       '<div class="'+infoClass+'">'+(info?tipoLabel+' &nbsp;·&nbsp; '+fmtFull(info.day.date)+' · '+info.horario:'')+'</div>'+
       '<div class="fg-b"><label>Nome completo</label><input type="text" id="b-nome" value="'+bp.aluno.nome+'" placeholder="Seu nome completo"/></div>'+
@@ -568,11 +568,11 @@ function renderBook(){
         const ch0=bp.slotKey===d.key0,ch1=bp.slotKey===d.key1;
         rows+='<div class="day-group"><div class="day-group-header">'+fmtDate(d.date)+'</div><div class="blocos-row">'+
           '<div class="bloco-card bloco-card-b1 '+(full0?'full':'')+(ch0&&!full0?' chosen':'')+'" data-slot="'+d.key0+'">'+
-          '<div class="bloco-type bloco-type-b1">📋 Assessoria e Projeto de Texto</div><div class="bloco-hora">'+d.hora0+'</div>'+
+          '<div class="bloco-type bloco-type-b1">🌅 Manhã</div><div class="bloco-hora">'+d.hora0+'</div>'+
           '<div class="bloco-vagas"><div class="vagas-bar"><div style="height:100%;border-radius:3px;background:'+(p0>=80?'var(--red)':'var(--b1)')+';width:'+p0+'%"></div></div>'+
           '<div class="vagas-txt">'+(full0?(bl0?'🔒 Fechado':'Lotado'):(d.vpp0-v0)+' vaga'+(d.vpp0-v0!==1?'s':''))+'</div></div></div>'+
           '<div class="bloco-card bloco-card-b2 '+(full1?'full':'')+(ch1&&!full1?' chosen':'')+'" data-slot="'+d.key1+'">'+
-          '<div class="bloco-type bloco-type-b2">✏️ Correção Comentada</div><div class="bloco-hora">'+d.hora1+'</div>'+
+          '<div class="bloco-type bloco-type-b2">🌇 Tarde</div><div class="bloco-hora">'+d.hora1+'</div>'+
           '<div class="bloco-vagas"><div class="vagas-bar"><div style="height:100%;border-radius:3px;background:'+(p1>=80?'var(--red)':'var(--b2)')+';width:'+p1+'%"></div></div>'+
           '<div class="vagas-txt">'+(full1?(bl1?'🔒 Fechado':'Lotado'):(d.vpp1-v1)+' vaga'+(d.vpp1-v1!==1?'s':''))+'</div></div></div>'+
           '</div></div>';
