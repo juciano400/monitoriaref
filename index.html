@@ -289,8 +289,8 @@ function genDays(ag){
     for(let w=0;w<ag.semanas;w++){
       const ds=d.toISOString().slice(0,10);
       days.push(hasBlocos(ag)
-        ?{date:new Date(d),dateStr:ds,diaIdx:di,key0:skB(ag.id,ds,di,0),key1:skB(ag.id,ds,di,1),hora0:ag.inicio+' – '+ag.meio,hora1:ag.meio+' – '+ag.fim,vpp0:ag.vagas_b1||3,vpp1:ag.vagas_b2||3,isBlocos:true}
-        :{date:new Date(d),dateStr:ds,diaIdx:di,key:skL(ag.id,ds,di),hora:ag.inicio+' – '+ag.fim,isBlocos:false});
+        ?{date:new Date(d),dateStr:ds,diaIdx:di,key0:skB(ag.id,ds,di,0),key1:skB(ag.id,ds,di,1),hora0:ag.inicio,hora1:ag.meio,vpp0:ag.vagas_b1||3,vpp1:ag.vagas_b2||3,isBlocos:true}
+        :{date:new Date(d),dateStr:ds,diaIdx:di,key:skL(ag.id,ds,di),hora:ag.inicio,isBlocos:false});
       d=addDays(d,7);
     }
   });
